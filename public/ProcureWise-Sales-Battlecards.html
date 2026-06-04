@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcureWise — Sales Battlecards</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1E2761;--teal:#028090;--amber:#F5A623;--white:#FFFFFF;
+  --off:#F4F7FB;--light:#E8ECF4;--mid:#8492A6;--dark:#1A2233;
+  --orange:#E8620A;--green:#059669;--purple:#6D28D9;--blue:#1D4ED8;--hgreen:#0D7377;--damber:#B45309;
+}
+html,body{margin:0;padding:0}body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--dark);min-height:100vh}
+
+/* HEADER */
+header{background:var(--navy);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo-mark{width:36px;height:36px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:1rem}
+.logo-text{font-family:'Syne',sans-serif;font-weight:700;color:#fff;font-size:1.1rem;letter-spacing:.03em}
+.logo-sub{color:rgba(255,255,255,.5);font-size:.75rem;font-weight:400;display:block}
+header h1{font-family:'Syne',sans-serif;font-weight:700;color:#fff;font-size:1.5rem;letter-spacing:.02em}
+.header-badge{background:rgba(2,128,144,.25);border:1px solid var(--teal);color:var(--teal);padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+
+/* INTRO HERO */
+.bc-intro{background:var(--navy);padding:2.8rem 3rem 2.2rem;position:relative;overflow:hidden}
+.bc-intro::before{content:'';position:absolute;right:-100px;top:-100px;width:350px;height:350px;border-radius:50%;background:rgba(2,128,144,.07)}
+.bc-intro::after{content:'';position:absolute;right:80px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(245,166,35,.05)}
+.bc-intro-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:start;gap:3rem;position:relative}
+.bc-intro-label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.65rem}
+.bc-intro-title{font-family:'Syne',sans-serif;font-weight:800;font-size:2.4rem;line-height:1.08;color:#fff;margin-bottom:.75rem}
+.bc-intro-title em{color:var(--teal);font-style:italic}
+.bc-intro-desc{font-size:.9rem;color:rgba(255,255,255,.52);line-height:1.75;max-width:520px;margin-bottom:1.3rem}
+.bc-intro-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.bc-intro-tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:.3rem .8rem;font-size:.75rem;color:rgba(255,255,255,.65);font-weight:500}
+.bc-stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;min-width:220px}
+.bc-stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem;text-align:center}
+.bc-stat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.9rem;color:var(--amber);display:block;line-height:1}
+.bc-stat-l{font-size:.66rem;color:rgba(255,255,255,.45);margin-top:.22rem;text-transform:uppercase;letter-spacing:.05em;display:block}
+
+/* STICKY TABS (sticky after intro scrolls past) */
+/* SEGMENT TABS */
+.tabs-wrap{background:var(--navy);padding:.75rem 2.5rem;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 2px 20px rgba(0,0,0,.35)}
+.tabs-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:.3rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{padding:.42rem 1.05rem;font-family:'DM Sans',sans-serif;font-size:.79rem;font-weight:600;color:rgba(255,255,255,.45);border:1px solid transparent;background:transparent;border-radius:8px;cursor:pointer;white-space:nowrap;transition:all .18s;letter-spacing:.02em}
+.tab:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.06)}
+.tab.active{color:#fff;background:rgba(2,128,144,.22);border-color:rgba(2,128,144,.45)}
+
+/* CARDS GRID */
+main{padding:2.5rem 3rem;max-width:1400px;margin:0 auto;min-height:60vh}
+.panel{display:none}
+.panel.active{display:block}
+
+.bc-header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:2rem;margin-bottom:2rem;padding:2rem 2.5rem;background:var(--navy);border-radius:16px;position:relative;overflow:hidden}
+.bc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.03)}
+.bc-tag{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem}
+.bc-title{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:#fff;line-height:1.1;margin-bottom:.6rem}
+.bc-tagline{color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.6;max-width:520px}
+.bc-ref{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1.2rem;font-size:.82rem;color:rgba(255,255,255,.7)}
+.bc-ref strong{color:var(--teal)}
+.bc-stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+.stat-pill{background:rgba(255,255,255,.1);border-radius:8px;padding:.45rem .9rem;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--amber);display:block;line-height:1}
+.stat-lbl{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em}
+
+.section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-bottom:1.25rem}
+.card{background:#fff;border-radius:14px;padding:1.4rem 1.5rem;border:1px solid var(--light);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.card-head{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+.card-head .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:.6rem}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.card ul li{font-size:.88rem;color:#3D4A5C;line-height:1.5;padding-left:1rem;position:relative}
+.card ul li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:.75rem}
+
+/* Trigger phrases */
+.trigger-list{display:flex;flex-direction:column;gap:.5rem}
+.trigger{background:rgba(245,166,35,.08);border-left:3px solid var(--amber);padding:.5rem .8rem;border-radius:0 8px 8px 0;font-size:.88rem;color:#5C3D00;font-style:italic;font-weight:500}
+
+/* Discovery q categories */
+.disc-cat{margin-bottom:1rem}
+.disc-cat-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem;padding-bottom:.3rem;border-bottom:1px solid var(--light)}
+.disc-cat ul{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.disc-cat ul li{font-size:.85rem;color:#3D4A5C;padding-left:.9rem;position:relative}
+.disc-cat ul li::before{content:'?';position:absolute;left:0;color:var(--amber);font-weight:700;font-size:.75rem}
+
+/* Capabilities */
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.cap-item{background:var(--off);border-radius:10px;padding:.85rem 1rem;border-left:3px solid var(--teal)}
+.cap-item h4{font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:.25rem}
+.cap-item p{font-size:.8rem;color:var(--mid);line-height:1.5}
+
+/* Objections */
+.obj-list{display:flex;flex-direction:column;gap:.9rem}
+.obj-item{border-radius:10px;overflow:hidden;border:1px solid var(--light)}
+.obj-q{background:var(--navy);padding:.7rem 1rem;font-size:.85rem;font-weight:600;color:#fff;font-style:italic}
+.obj-a{background:#fff;padding:.75rem 1rem;font-size:.84rem;color:#3D4A5C;line-height:1.6}
+.obj-label{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
+.obj-label.q{color:var(--mid)}
+.obj-label.a{color:var(--teal)}
+
+/* Power statement */
+.power-card{background:var(--navy);border-radius:14px;padding:2rem;text-align:center;position:relative;overflow:hidden;margin-bottom:1.25rem}
+.power-card::before{content:'\201C';position:absolute;top:-10px;left:20px;font-size:8rem;color:rgba(255,255,255,.05);font-family:'Syne',sans-serif;line-height:1}
+.power-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.8rem}
+.power-text{font-family:'Syne',sans-serif;font-weight:600;font-size:1.1rem;color:#fff;line-height:1.6;font-style:italic;max-width:780px;margin:0 auto}
+
+/* Next steps */
+.steps-grid{display:flex;gap:.9rem;flex-wrap:wrap}
+.step{background:#fff;border-radius:12px;padding:1rem 1.2rem;border:1px solid var(--light);flex:1;min-width:200px;display:flex;gap:.8rem;align-items:flex-start}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step p{font-size:.83rem;color:#3D4A5C;line-height:1.5}
+
+/* Before/After */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ba-col{border-radius:12px;padding:1.25rem 1.4rem}
+.ba-col.before{background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.2)}
+.ba-col.after{background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.2)}
+.ba-col h4{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem}
+.ba-col.before h4{color:#C0392B}
+.ba-col.after h4{color:var(--green)}
+.ba-col ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.ba-col.before ul li{font-size:.84rem;color:#7D2B1A;padding-left:1.1rem;position:relative}
+.ba-col.before ul li::before{content:'✗';position:absolute;left:0;color:#C0392B;font-size:.8rem}
+.ba-col.after ul li{font-size:.84rem;color:#1A5C3A;padding-left:1.1rem;position:relative}
+.ba-col.after ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:.8rem}
+
+/* Model split */
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.model-card{border-radius:12px;padding:1.3rem;border:2px solid}
+.model-a{border-color:var(--orange);background:rgba(232,98,10,.04)}
+.model-b{border-color:var(--teal);background:rgba(2,128,144,.04)}
+.model-tag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.model-a .model-tag{color:var(--orange)}
+.model-b .model-tag{color:var(--teal)}
+.model-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:.7rem}
+.model-card ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.model-card ul li{font-size:.83rem;color:#3D4A5C;padding-left:.9rem;position:relative}
+.model-card ul li::before{content:'·';position:absolute;left:0;font-size:1.2rem;line-height:.9}
+
+/* Lifecycle flow */
+.flow-wrap{background:var(--navy);border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:.75rem}
+.flow-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.flow-steps{display:flex;align-items:center;gap:0;flex-wrap:wrap;gap:.3rem}
+.flow-step{background:rgba(255,255,255,.1);border-radius:8px;padding:.4rem .75rem;font-size:.78rem;font-weight:600;color:#fff;white-space:nowrap}
+.flow-step.ats{background:rgba(30,39,97,.6);border:1px solid rgba(255,255,255,.2)}
+.flow-step.vms{background:var(--teal)}
+.flow-arrow{color:rgba(255,255,255,.4);font-size:.9rem}
+
+/* Outcomes row */
+.outcomes-row{display:flex;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.outcome-card{flex:1;min-width:140px;background:#fff;border-radius:12px;padding:1.2rem;border:1px solid var(--light);text-align:center}
+.outcome-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--navy);line-height:1}
+.outcome-lbl{font-size:.78rem;font-weight:600;color:var(--teal);margin:.2rem 0 .3rem}
+.outcome-sub{font-size:.75rem;color:var(--mid);line-height:1.4}
+
+footer{text-align:center;padding:2rem;color:var(--mid);font-size:.78rem;border-top:1px solid var(--light)}
+</style>
+</head>
+<body>
+
+<div class="bc-intro">
+  <div class="bc-intro-inner">
+    <div>
+      <div class="bc-intro-label">Sales Battlecards · ProcureWise VMS</div>
+      <div class="bc-intro-title">Segment-specific<br><em>pitch intelligence.</em></div>
+      <div class="bc-intro-desc">Seven battlecards — one per market segment. Each card gives you the ideal customer profile, trigger phrases, discovery questions, capabilities, objection handlers, and a closing power statement. Pick your prospect's segment and start the conversation.</div>
+
+    </div>
+    <div class="bc-stat-grid">
+      <div class="bc-stat-box"><span class="bc-stat-n">7</span><span class="bc-stat-l">Segments</span></div>
+      <div class="bc-stat-box"><span class="bc-stat-n">1000+</span><span class="bc-stat-l">Vendor Proof</span></div>
+      <div class="bc-stat-box"><span class="bc-stat-n">26</span><span class="bc-stat-l">Countries</span></div>
+      <div class="bc-stat-box"><span class="bc-stat-n">50%</span><span class="bc-stat-l">Back-Office Savings</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab active" onclick="show('msp',this)">⚡ MSP / Buyer-Side</button>
+    <button class="tab" onclick="show('c2c',this)">🔄 US RPO — C2C</button>
+    <button class="tab" onclick="show('hc',this)">🏥 Healthcare</button>
+    <button class="tab" onclick="show('techm',this)">🌐 Global Enterprise IT</button>
+    <button class="tab" onclick="show('ent',this)">🏢 Enterprise / India Corp</button>
+    <button class="tab" onclick="show('rpo',this)">🇮🇳 India RPO</button>
+    <button class="tab" onclick="show('proc',this)">📊 Procurement &amp; Ops</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ MSP ══════════════════════════════════════════════════════════════ -->
+<div class="panel active" id="msp">
+  <div class="bc-header">
+    <div>
+      <div class="bc-tag">Sales Battlecard</div>
+      <div class="bc-title">MSP / Buyer-Side VMS</div>
+      <div class="bc-tagline">Orchestrate 200+ vendors through a structured MSP operating model — no ATS dependency required.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num">200+</span><span class="stat-lbl">Active Vendors</span></div>
+        <div class="stat-pill"><span class="stat-num">8</span><span class="stat-lbl">Lifecycle Stages</span></div>
+        <div class="stat-pill"><span class="stat-num">50%</span><span class="stat-lbl">Back-Office Savings</span></div>
+      </div>
+    </div>
+    <div class="bc-ref"><strong>Reference Case:</strong> APEX + Indotronix<br>Standalone MSP VMS Model</div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--teal)"><span class="dot" style="background:var(--teal)"></span>Ideal Customer Profile</div>
+      <ul>
+        <li>Operates as MSP on behalf of a buyer / client</li>
+        <li>Manages 50–200+ active vendors/suppliers</li>
+        <li>Internal recruitment team NOT involved in this engagement</li>
+        <li>Vendor coordination done via email or spreadsheets</li>
+        <li>Billing cycles vary by client (custom invoice periods)</li>
+        <li>HRMS or payroll integration required</li>
+        <li>Compliance controls are manual or informal</li>
+        <li>Scaling operations constrained by admin overhead</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--amber)"><span class="dot" style="background:var(--amber)"></span>Trigger Phrases — Stop & Qualify</div>
+      <div class="trigger-list">
+        <div class="trigger">"We manage vendors via email"</div>
+        <div class="trigger">"Timesheets come in on spreadsheets"</div>
+        <div class="trigger">"Billing is custom per client"</div>
+        <div class="trigger">"We do manual data entry for payroll"</div>
+        <div class="trigger">"Invoice reconciliation takes days"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--blue)"><span class="dot" style="background:var(--blue)"></span>Discovery Questions</div>
+      <div class="disc-cat"><div class="disc-cat-label">Operating Model</div><ul><li>Are you managing vendor operations on behalf of a client or buyer?</li><li>Is your internal recruitment team involved in this engagement?</li></ul></div>
+      <div class="disc-cat"><div class="disc-cat-label">Finance Operations</div><ul><li>Are timesheets still submitted via email?</li><li>Do billing cycles vary by client?</li><li>Is invoice generation automated — or manual?</li></ul></div>
+      <div class="disc-cat"><div class="disc-cat-label">HRMS Integration</div><ul><li>Is your platform integrated with an HRMS or payroll system?</li><li>Does your team do manual data entry for finance or payroll?</li></ul></div>
+      <div class="disc-cat"><div class="disc-cat-label">Executive Pain</div><ul><li>Are manual workflows impacting margins?</li><li>Can your platform scale to 300+ vendors without adding headcount?</li></ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--teal)"><span class="dot" style="background:var(--teal)"></span>What ProcureWise Delivers</div>
+      <div class="cap-grid">
+        <div class="cap-item"><h4>Portal-Based Supplier Ecosystem</h4><p>Self-serve vendor portal with onboarding, document management, and structured activation controls</p></div>
+        <div class="cap-item"><h4>Automated Work Order Management</h4><p>Generate, approve, and distribute WOs with full lifecycle visibility from WO to placement</p></div>
+        <div class="cap-item"><h4>Digital E-Boarding + E-Sign</h4><p>Automate worker onboarding with e-sign — eliminates paper, reduces turnaround time</p></div>
+        <div class="cap-item"><h4>Custom Billing Cycle Automation</h4><p>Client-specific billing (e.g. 28-day cycles), auto-generate invoices from approved timesheets</p></div>
+        <div class="cap-item"><h4>Deep HRMS Integration</h4><p>Direct WorkForce sync for MSP invoices and AP entries — eliminates manual payroll data entry</p></div>
+        <div class="cap-item"><h4>Contract Lifecycle & Compliance</h4><p>Amendment tracking, proactive compliance alerts, centralized audit trail — always audit-ready</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"We already use email and spreadsheets — they work fine."</div><div class="obj-a"><div class="obj-label a">Response</div>At 200+ vendors, manual workflows silently leak margin and create compliance exposure. By the time you feel it, revenue is already gone. ProcureWise eliminates the risk before it becomes a crisis.</div></div>
+      <div class="obj-item"><div class="obj-q">"We don't need an ATS — just a coordination tool."</div><div class="obj-a"><div class="obj-label a">Response</div>That's exactly our MSP model. ProcureWise operates as a standalone MSP VMS — no ATS dependency. It governs vendor operations, work orders, e-boarding, and finance end-to-end.</div></div>
+      <div class="obj-item"><div class="obj-q">"HRMS integration sounds complex and risky."</div><div class="obj-a"><div class="obj-label a">Response</div>We have proven HRMS integration (WorkForce) live in production with similar MSP clients at 200+ vendor scale. Our implementation team handles the full integration — no dev work on your side.</div></div>
+      <div class="obj-item"><div class="obj-q">"Our billing requirements are too custom for a standard tool."</div><div class="obj-a"><div class="obj-label a">Response</div>ProcureWise supports client-specific billing cycles (e.g. 28-day), country-level tax configuration, and custom invoice formats. Indotronix runs exactly this model.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card">
+    <div class="power-label">Closing Power Statement</div>
+    <div class="power-text">"For MSP operating models, ProcureWise delivers complete vendor empanelment, work order management, e-boarding, and financial automation — in a single platform, with no ATS dependency."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">1</div><p>Run discovery using the qualification signals — confirm MSP operating model and vendor volume</p></div>
+    <div class="step"><div class="step-num">2</div><p>Schedule a live ProcureWise MSP demo with APEX + Indotronix case study walkthrough</p></div>
+    <div class="step"><div class="step-num">3</div><p>Map current billing cycle and HRMS — identify integration scope for a tailored proposal</p></div>
+    <div class="step"><div class="step-num">4</div><p>Propose pilot: 3-month MSP VMS rollout with 20 vendors, then full expansion</p></div>
+  </div>
+</div>
+
+<!-- ═══ C2C ══════════════════════════════════════════════════════════════ -->
+<div class="panel" id="c2c">
+  <div class="bc-header" style="background:linear-gradient(135deg,#1A1840 0%,#2D1B00 100%)">
+    <div>
+      <div class="bc-tag" style="color:var(--orange)">Sales Battlecard</div>
+      <div class="bc-title">US RPO — C2C VMS</div>
+      <div class="bc-tagline">Two proven models: full-lifecycle (DiviHN) and backend automation (Yochana). Qualify the model before you open your deck.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num" style="color:var(--orange)">700+</span><span class="stat-lbl">C2C Vendors</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:var(--orange)">8</span><span class="stat-lbl">Lifecycle Stages</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:var(--orange)">3</span><span class="stat-lbl">Countries</span></div>
+      </div>
+    </div>
+    <div class="bc-ref" style="border-color:rgba(232,98,10,.4)"><strong style="color:var(--orange)">DiviHN</strong> — 50+ vendors, Full Lifecycle<br><strong style="color:var(--teal)">Yochana</strong> — 700+ vendors, Backend Only</div>
+  </div>
+
+  <div class="model-grid" style="margin-bottom:1.25rem">
+    <div class="model-card model-a">
+      <div class="model-tag">Model A — Full Lifecycle (DiviHN)</div>
+      <h3>Use when customer controls job publishing</h3>
+      <ul>
+        <li>Customer has direct end-client relationships</li>
+        <li>Controls job publishing timelines</li>
+        <li>Provides structured vendor submission windows</li>
+        <li>Manages vendor competition internally</li>
+        <li>Recruitment & billing systems disconnected</li>
+      </ul>
+      <div style="margin-top:.8rem;padding:.6rem .8rem;background:rgba(232,98,10,.1);border-radius:8px;font-size:.78rem;color:var(--orange);font-weight:600">
+        Job Publishing → Submission → Work Order → E-Boarding → Placement → Timesheet → Invoice → Payment
+      </div>
+    </div>
+    <div class="model-card model-b">
+      <div class="model-tag">Model B — Backend Only (Yochana)</div>
+      <h3>Use when recruitment is urgency-driven</h3>
+      <ul>
+        <li>Operates in time-sensitive staffing programs</li>
+        <li>Jobs close the moment any partner submits</li>
+        <li>No structured vendor submission window possible</li>
+        <li>Recruitment stays email/ATS-managed</li>
+        <li>100+ C2C vendors, complex multi-country ops</li>
+      </ul>
+      <div style="margin-top:.8rem;padding:.6rem .8rem;background:rgba(2,128,144,.1);border-radius:8px;font-size:.78rem;color:var(--teal);font-weight:600">
+        VMS scope: Work Order → E-Boarding → Placement → Timesheet → Invoice → QuickBooks
+      </div>
+    </div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--teal)"><span class="dot" style="background:var(--teal)"></span>ICP & Trigger Phrases</div>
+      <ul style="margin-bottom:1rem">
+        <li>US-based RPO with 50–700+ active C2C vendors</li>
+        <li>Multi-country operations (US, Canada, Mexico)</li>
+        <li>Finance team doing manual AR/AP, Excel discounts</li>
+        <li>Timesheets submitted outside the placement system</li>
+        <li>Manual tax calculations including cross-border (HST)</li>
+      </ul>
+      <div class="trigger-list">
+        <div class="trigger">"We track discounts in Excel"</div>
+        <div class="trigger">"Finance spends days on billing corrections"</div>
+        <div class="trigger">"We email vendors for timesheets"</div>
+        <div class="trigger">"We can't control how long a job stays open"</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--blue)"><span class="dot" style="background:var(--blue)"></span>Discovery Questions</div>
+      <div class="disc-cat"><div class="disc-cat-label">Operating Control (ask first — determines model)</div><ul><li>Do you receive job requirements directly from end clients?</li><li>Do you control how long vendors have to submit candidates?</li></ul></div>
+      <div class="disc-cat"><div class="disc-cat-label">Finance & Billing</div><ul><li>How are placement-level discounts tracked — system or Excel?</li><li>Do you have automated tenure-based invoice calculations?</li><li>How are cross-border taxes handled (Canada HST)?</li></ul></div>
+      <div class="disc-cat"><div class="disc-cat-label">Finance Pain</div><ul><li>How much manual intervention does your finance team require per billing cycle?</li><li>What is the cost of one billing error to your team?</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"Recruitment is too fast for VMS — our vendors need instant response."</div><div class="obj-a">Correct — and Model B keeps recruitment in your ATS. ProcureWise takes over at placement, never touching your sourcing speed. Recruitment stays fast. Revenue and margin get protected.</div></div>
+      <div class="obj-item"><div class="obj-q">"We already manage discounts in Excel — it works."</div><div class="obj-a">Until it doesn't. Excel breaks at scale — automated tenure logic eliminates margin leakage, billing errors, and finance rework across 100+ vendors. What does one missed discount cost you per month?</div></div>
+      <div class="obj-item"><div class="obj-q">"Cross-border tax is too complex for any system to handle."</div><div class="obj-a">ProcureWise has country-level tax configuration live in production — including Canada HST — for Yochana with 700+ vendors across the US, Canada, and Mexico. It handles complexity by design.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card" style="background:linear-gradient(135deg,#1A1840 0%,#2D1B00 100%)">
+    <div class="power-label" style="color:var(--orange)">Closing Power Statement</div>
+    <div class="power-text">"For direct-client C2C staffing models, ProcureWise delivers complete recruitment, placement, and financial automation — unifying the entire revenue lifecycle in one system. For urgency-driven models, we protect margin and govern finance — without slowing recruitment."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num" style="background:var(--orange)">1</div><p>Qualify: ask if they control job publishing timelines → determines Model A or B</p></div>
+    <div class="step"><div class="step-num" style="background:var(--orange)">2</div><p>Demo: show the relevant lifecycle — full or backend — with DiviHN or Yochana reference</p></div>
+    <div class="step"><div class="step-num" style="background:var(--orange)">3</div><p>Map: identify finance pain points (discounts, taxes, AR/AP) and scope the integration</p></div>
+  </div>
+</div>
+
+<!-- ═══ HEALTHCARE ════════════════════════════════════════════════════════ -->
+<div class="panel" id="hc">
+  <div class="bc-header" style="background:linear-gradient(135deg,#0A2A2C 0%,#0D3B3F 100%)">
+    <div>
+      <div class="bc-tag" style="color:#2DD4BF">Sales Battlecard</div>
+      <div class="bc-title">Healthcare Staffing</div>
+      <div class="bc-tagline">Margin protection and vendor governance for healthcare staffing firms scaling beyond manual control.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num" style="color:#2DD4BF">100</span><span class="stat-lbl">Vendors Governed</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#2DD4BF">0</span><span class="stat-lbl">Rate Bypasses</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#2DD4BF">100%</span><span class="stat-lbl">Audit-Ready</span></div>
+      </div>
+    </div>
+    <div class="bc-ref" style="border-color:rgba(45,212,191,.3)"><strong style="color:#2DD4BF">Reference Case:</strong> Prime Physicians<br>Up to 100 active vendors · US Healthcare Staffing</div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--hgreen)"><span class="dot" style="background:var(--hgreen)"></span>ICP & Trigger Phrases</div>
+      <ul style="margin-bottom:1rem">
+        <li>20+ active healthcare vendors</li>
+        <li>Contract-based placements (physicians, nurses, therapists)</li>
+        <li>Multiple pay rate categories: OT, holiday, on-call, callback</li>
+        <li>Experiencing billing disputes or rate disagreements</li>
+        <li>Managing vendors through email or spreadsheets</li>
+        <li>No structured invoice approval or payment tracking</li>
+      </ul>
+      <div class="trigger-list">
+        <div class="trigger">"We validate rates case by case"</div>
+        <div class="trigger">"We sometimes catch invoice errors after the fact"</div>
+        <div class="trigger">"We don't track time-in/time-out"</div>
+        <div class="trigger">"We manage this manually"</div>
+      </div>
+      <div style="margin-top:.8rem;padding:.6rem .8rem;background:rgba(13,115,119,.1);border-radius:8px;font-size:.82rem;color:var(--hgreen);font-weight:600">
+        💡 Scale trigger: "What happens to your billing if vendor count grows 30%?"
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--hgreen)"><span class="dot" style="background:var(--hgreen)"></span>Healthcare-Specific Capabilities</div>
+      <div class="cap-grid">
+        <div class="cap-item" style="border-left-color:var(--hgreen)"><h4>Placement-Based Rate Locking</h4><p>Rates locked at placement — auto-derived to timesheets — prevents overbilling before it happens</p></div>
+        <div class="cap-item" style="border-left-color:var(--hgreen)"><h4>Time In / Time Out Shift Capture</h4><p>Accurate tracking of standard, on-call, callback, and holiday hours per shift</p></div>
+        <div class="cap-item" style="border-left-color:var(--hgreen)"><h4>Branded Invoice Generation</h4><p>Invoices with your logo, billing address, and clean audit trail — from approved timesheets only</p></div>
+        <div class="cap-item" style="border-left-color:var(--hgreen)"><h4>Structured Cost Sheet Acceptance</h4><p>Vendors formally accept cost sheets before work begins — eliminates post-submission rate disputes</p></div>
+        <div class="cap-item" style="border-left-color:var(--hgreen)"><h4>Invoice ← Timesheet Link</h4><p>Invoices auto-generated only from approved timesheets — prevents manual bypass</p></div>
+        <div class="cap-item" style="border-left-color:var(--hgreen)"><h4>Centralized Vendor Governance</h4><p>Job distribution, rate acceptance, submission tracking, and vendor performance in one portal</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"We already have a billing system."</div><div class="obj-a">Billing systems don't enforce vendor rate compliance at submission — they process whatever comes in. ProcureWise prevents the rate error before it enters your billing system. Prevention beats correction.</div></div>
+      <div class="obj-item"><div class="obj-q">"Our vendor relationships are informal — we can't impose a system on them."</div><div class="obj-a">Informal = margin risk. Structured cost sheet acceptance protects margin without changing the relationship dynamic. Vendors gain a portal with visibility they didn't have before — that's their incentive to adopt.</div></div>
+      <div class="obj-item"><div class="obj-q">"Timesheet tracking is too complex — we have OT, on-call, holidays."</div><div class="obj-a">That's exactly what ProcureWise was built for. We capture time-in/time-out with configurable shift types including OT, on-call, callback, and holiday — auto-applied to invoice calculations.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card" style="background:linear-gradient(135deg,#0A2A2C 0%,#0D3B3F 100%)">
+    <div class="power-label" style="color:#2DD4BF">Closing Power Statement</div>
+    <div class="power-text">"ProcureWise is a margin-protection and vendor-governance platform for healthcare staffing firms scaling beyond manual control — enforcing rate compliance, automating shift-based billing, and eliminating financial leakage at every stage."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num" style="background:var(--hgreen)">1</div><p>Run discovery: ask scale question first — 'what happens if vendor count grows 30%?'</p></div>
+    <div class="step"><div class="step-num" style="background:var(--hgreen)">2</div><p>Demo rate-locking and shift-based timesheet capture — these are the visual wow moments</p></div>
+    <div class="step"><div class="step-num" style="background:var(--hgreen)">3</div><p>Map current billing errors and dispute frequency to quantify ROI</p></div>
+    <div class="step"><div class="step-num" style="background:var(--hgreen)">4</div><p>Propose 90-day pilot with 20 vendors, starting with rate enforcement and timesheet capture</p></div>
+  </div>
+</div>
+
+<!-- ═══ TECHM ══════════════════════════════════════════════════════════════ -->
+<div class="panel" id="techm">
+  <div class="bc-header" style="background:linear-gradient(135deg,#0A1628 0%,#0D2555 100%)">
+    <div>
+      <div class="bc-tag" style="color:#60A5FA">Sales Battlecard</div>
+      <div class="bc-title">Global Enterprise IT</div>
+      <div class="bc-tagline">End-to-end hiring automation for large IT enterprises managing 1000+ vendors across global operations.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num" style="color:#60A5FA">1000+</span><span class="stat-lbl">Vendors</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#60A5FA">26</span><span class="stat-lbl">Countries</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#60A5FA">80%+</span><span class="stat-lbl">Email Eliminated</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#60A5FA">0</span><span class="stat-lbl">Ownership Disputes</span></div>
+      </div>
+    </div>
+    <div class="bc-ref" style="border-color:rgba(96,165,250,.3)"><strong style="color:#60A5FA">Reference Case:</strong> Tech Mahindra<br>Pace HR + CEIPAL ATS + ProcureWise VMS</div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--blue)"><span class="dot" style="background:var(--blue)"></span>ICP & Trigger Phrases</div>
+      <ul style="margin-bottom:1rem">
+        <li>Large IT services firm (TCS, Infosys, Wipro tier)</li>
+        <li>Project-driven revenue model requiring rapid hiring</li>
+        <li>100–1000+ external vendors across geographies</li>
+        <li>Existing HRMS / Pace HR requiring VMS integration</li>
+        <li>Vendor submission still email or partially automated</li>
+        <li>No duplicate detection / candidate ownership tracking</li>
+      </ul>
+      <div class="trigger-list">
+        <div class="trigger">"We manage vendors across 10+ countries"</div>
+        <div class="trigger">"We have ownership disputes between vendors"</div>
+        <div class="trigger">"Our VMS only does job publishing"</div>
+        <div class="trigger">"Recruiters spend too much time on coordination"</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--blue)"><span class="dot" style="background:var(--blue)"></span>Integrated Architecture</div>
+      <div class="flow-wrap">
+        <div class="flow-label" style="color:rgba(255,255,255,.5)">Pace HR + CEIPAL ATS + ProcureWise VMS — zero manual handoffs</div>
+        <div class="flow-steps">
+          <span class="flow-step">Pace HR<br><small>Job Creation</small></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step vms">CEIPAL ATS<br><small>Auto Sync</small></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step vms">PW VMS<br><small>Submission</small></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">ATS Confirm<br><small>Validation</small></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step vms">Pace HR<br><small>Placement</small></span>
+        </div>
+      </div>
+      <div class="cap-grid" style="margin-top:.75rem">
+        <div class="cap-item" style="border-left-color:var(--blue)"><h4>Automated Duplicate Detection</h4><p>Portal-based submissions with intelligent duplicate detection — no ownership disputes</p></div>
+        <div class="cap-item" style="border-left-color:var(--blue)"><h4>Automated Source Ownership</h4><p>System-driven validation auto-allocates vendor credit — eliminated 100% of ownership conflicts</p></div>
+        <div class="cap-item" style="border-left-color:var(--blue)"><h4>Tableau Performance Dashboards</h4><p>Submission-to-hire ratio, TAT monitoring, fulfillment metrics — data-driven decisions</p></div>
+        <div class="cap-item" style="border-left-color:var(--blue)"><h4>26-Country Global Scale</h4><p>Standardized vendor workflows across geographies — same compliance from India to Americas</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"We already have a VMS — it handles job publishing."</div><div class="obj-a">TechM had the same setup. A VMS for job publishing only means placements, ownership, BGV, and performance analytics are still manual. ProcureWise extends VMS into full lifecycle automation — the publishing is just the start.</div></div>
+      <div class="obj-item"><div class="obj-q">"HRMS integration is too complex — we use Pace HR / SAP / Workday."</div><div class="obj-a">ProcureWise has live, production HRMS integration with Pace HR at TechM scale — 1000+ vendors, 26 countries. Our integration team handles the full build. This is a solved problem, not a new challenge.</div></div>
+      <div class="obj-item"><div class="obj-q">"Ownership disputes are a people problem, not a system problem."</div><div class="obj-a">They feel like a people problem but they're caused by a data gap. Automated source ownership validation eliminated 100% of ownership disputes at TechM — not by changing people, by removing the ambiguity that caused conflict.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card" style="background:linear-gradient(135deg,#0A1628 0%,#0D2555 100%)">
+    <div class="power-label" style="color:#60A5FA">Closing Power Statement</div>
+    <div class="power-text">"For global IT enterprises managing hundreds of vendors across multiple countries, ProcureWise delivers end-to-end hiring automation — connecting your HRMS, ATS, and VMS into one governed system that eliminates manual handoffs, ownership disputes, and compliance gaps at scale."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num" style="background:var(--blue)">1</div><p>Qualify: ask if current VMS is used only for publishing — this is the TechM entry point</p></div>
+    <div class="step"><div class="step-num" style="background:var(--blue)">2</div><p>Map integration: identify HRMS platform (Pace HR / SAP / Workday) and scope the integration</p></div>
+    <div class="step"><div class="step-num" style="background:var(--blue)">3</div><p>Demo: show automated source ownership + Tableau dashboards — these are the visual wins</p></div>
+    <div class="step"><div class="step-num" style="background:var(--blue)">4</div><p>Reference: use TechM (1000+ vendors, 26 countries) as the enterprise-scale proof point</p></div>
+  </div>
+</div>
+
+<!-- ═══ ENTERPRISE ═══════════════════════════════════════════════════════ -->
+<div class="panel" id="ent">
+  <div class="bc-header" style="background:linear-gradient(135deg,#1A0A35 0%,#2D1060 100%)">
+    <div>
+      <div class="bc-tag" style="color:#A78BFA">Sales Battlecard</div>
+      <div class="bc-title">Enterprise / India Corporate</div>
+      <div class="bc-tagline">VMS as enterprise vendor governance framework — extending and protecting ATS investments.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num" style="color:#A78BFA">100</span><span class="stat-lbl">Vendors Governed</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#A78BFA">0</span><span class="stat-lbl">Cap Violations</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#A78BFA">GDPR</span><span class="stat-lbl">Audit-Ready</span></div>
+      </div>
+    </div>
+    <div class="bc-ref" style="border-color:rgba(167,139,250,.3)"><strong style="color:#A78BFA">Reference Case:</strong> Comviva Technologies<br>100 Vendors · India Corp + UK (GDPR)</div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--purple)"><span class="dot" style="background:var(--purple)"></span>ICP & Conversation Shift</div>
+      <ul style="margin-bottom:1rem">
+        <li>10+ active external vendors already engaged</li>
+        <li>Procurement or legal approval required for vendor hiring</li>
+        <li>Vendor billing disputes occurring (even occasionally)</li>
+        <li>Compliance / GDPR concerns in hiring process</li>
+        <li>Multi-location or multi-country operations</li>
+        <li>Already using CEIPAL ATS (upsell path)</li>
+      </ul>
+      <div style="background:var(--navy);border-radius:10px;padding:1rem;margin-top:.5rem">
+        <div style="font-size:.72rem;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem">Conversation Shift for Reps</div>
+        <div style="font-size:.84rem;color:rgba(255,255,255,.6);margin-bottom:.4rem"><span style="color:#EF4444;font-weight:600">FROM:</span> "hiring workflow efficiency"</div>
+        <div style="font-size:.84rem;color:rgba(255,255,255,.8)"><span style="color:var(--green);font-weight:600">TO:</span> "vendor control, compliance enforcement, and executive visibility"</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--purple)"><span class="dot" style="background:var(--purple)"></span>What ProcureWise Adds to ATS</div>
+      <div class="cap-grid">
+        <div class="cap-item" style="border-left-color:var(--purple)"><h4>Automated Vendor Cap Enforcement</h4><p>License caps, submission limits, activation controls — enforced automatically, not manually tracked</p></div>
+        <div class="cap-item" style="border-left-color:var(--purple)"><h4>Embedded GDPR Consent Workflow</h4><p>GDPR consent captured within vendor submission — audit-ready by default, not retrofitted</p></div>
+        <div class="cap-item" style="border-left-color:var(--purple)"><h4>Executive Dashboards (Tableau)</h4><p>Real-time vendor performance tracking — gives procurement the visibility they need</p></div>
+        <div class="cap-item" style="border-left-color:var(--purple)"><h4>Procurement-Aligned Reporting</h4><p>Cost visibility, vendor rankings, compliance reporting — built for procurement, not just recruiters</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"We already have ATS — that's enough for vendor management."</div><div class="obj-a">ATS manages recruiters. VMS manages vendors. At 10+ suppliers, ATS cannot enforce vendor discipline, compliance, or executive reporting. Comviva had ATS and still faced vendor cap violations and GDPR gaps.</div></div>
+      <div class="obj-item"><div class="obj-q">"Procurement doesn't want another tool."</div><div class="obj-a">ProcureWise gives procurement exactly what they've been asking for — cost visibility dashboards, vendor performance data, and dispute-free audit trails. It's built for them, not just recruiters.</div></div>
+      <div class="obj-item"><div class="obj-q">"We can't handle GDPR complexity in a VMS."</div><div class="obj-a">ProcureWise has embedded GDPR consent workflow built into the vendor submission process. Consent is captured at submission, making every placement audit-ready from day one.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card" style="background:linear-gradient(135deg,#1A0A35 0%,#2D1060 100%)">
+    <div class="power-label" style="color:#A78BFA">Closing Power Statement</div>
+    <div class="power-text">"ProcureWise protects and extends your ATS investment by enforcing vendor discipline, embedding compliance governance, and giving procurement the executive visibility they need — all without replacing your existing systems."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num" style="background:var(--purple)">1</div><p>New deal: position as 'enterprise vendor governance framework' — not a hiring tool</p></div>
+    <div class="step"><div class="step-num" style="background:var(--purple)">2</div><p>CSM upsell: trigger at QBR when vendor count grows or procurement raises concerns</p></div>
+    <div class="step"><div class="step-num" style="background:var(--purple)">3</div><p>Demo: show vendor cap enforcement and GDPR consent workflow — these resonate immediately</p></div>
+    <div class="step"><div class="step-num" style="background:var(--purple)">4</div><p>Proposal: frame as protecting ATS investment, not adding cost</p></div>
+  </div>
+</div>
+
+<!-- ═══ INDIA RPO ══════════════════════════════════════════════════════════ -->
+<div class="panel" id="rpo">
+  <div class="bc-header" style="background:linear-gradient(135deg,#052E16 0%,#064E3B 100%)">
+    <div>
+      <div class="bc-tag" style="color:#34D399">Sales Battlecard</div>
+      <div class="bc-title">India RPO Staffing</div>
+      <div class="bc-tagline">Eliminate email and Excel vendor coordination — centralize, scale, and retain full recruiter control.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num" style="color:#34D399">15+</span><span class="stat-lbl">Vendor Ecosystem</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#34D399">0</span><span class="stat-lbl">Manual Follow-ups</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#34D399">50+</span><span class="stat-lbl">Scale-Ready</span></div>
+      </div>
+    </div>
+    <div class="bc-ref" style="border-color:rgba(52,211,153,.3)"><strong style="color:#34D399">Reference Case:</strong> Proxelera<br>15 Active Vendors · India RPO · ATS + VMS</div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--green)"><span class="dot" style="background:var(--green)"></span>ICP & Trigger Phrases</div>
+      <ul style="margin-bottom:1rem">
+        <li>India-based RPO with 5–20 active vendors</li>
+        <li>Job distribution currently done via email</li>
+        <li>Submissions tracked in Excel or a CRM (not VMS)</li>
+        <li>Recruiters manually following up with vendors</li>
+        <li>No real-time vendor submission visibility</li>
+        <li>Scaling operations — adding new clients or vendors</li>
+      </ul>
+      <div class="trigger-list">
+        <div class="trigger">"We track in Excel"</div>
+        <div class="trigger">"We use email for vendors"</div>
+        <div class="trigger">"We already have a CRM"</div>
+        <div class="trigger">"Vendors don't always respond on time"</div>
+      </div>
+      <div style="margin-top:.8rem;padding:.7rem;background:rgba(5,150,105,.1);border-radius:8px;font-size:.82rem;color:var(--green);line-height:1.5">
+        <strong>CRM objection:</strong> CRMs track candidates, not vendor operations. No vendor portal, no submission tracking, no performance visibility. Different tools for different jobs.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--green)"><span class="dot" style="background:var(--green)"></span>What ProcureWise Delivers</div>
+      <div class="cap-grid">
+        <div class="cap-item" style="border-left-color:var(--green)"><h4>Zero Email Job Distribution</h4><p>Jobs published to vendor portal — structured, tracked, with submission windows. No more email threads</p></div>
+        <div class="cap-item" style="border-left-color:var(--green)"><h4>Real-Time ATS ↔ VMS Sync</h4><p>Candidate statuses automatically sync between ATS and VMS — zero manual updates, no double entry</p></div>
+        <div class="cap-item" style="border-left-color:var(--green)"><h4>Vendor Self-Serve Portal</h4><p>Vendors receive jobs, submit candidates, track status, and manage docs — all without recruiter involvement</p></div>
+        <div class="cap-item" style="border-left-color:var(--green)"><h4>Vendor Performance Reporting</h4><p>Track submission quality, response time, and conversion rates — data-driven vendor accountability built in</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"We already have a CRM — that handles vendor management."</div><div class="obj-a">CRMs track candidates and client relationships. They don't have a vendor portal, submission tracking, performance reporting, or ATS sync. ProcureWise fills the gap CRMs aren't designed for.</div></div>
+      <div class="obj-item"><div class="obj-q">"Excel works for now — we're only managing 10 vendors."</div><div class="obj-a">At 10 vendors, the cracks are already showing. Missed submissions, stale data, manual follow-ups. By 15–20 vendors, it breaks. Proxelera was at 15 — switching was the right call before it became a crisis.</div></div>
+      <div class="obj-item"><div class="obj-q">"Vendors won't adopt a new system — they prefer email."</div><div class="obj-a">The vendor portal is self-serve and gives vendors real-time visibility they didn't have before. That's their incentive. Proxelera's vendors adopted quickly because it made their job easier, not harder.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card" style="background:linear-gradient(135deg,#052E16 0%,#064E3B 100%)">
+    <div class="power-label" style="color:#34D399">Closing Power Statement</div>
+    <div class="power-text">"ProcureWise enables Indian RPOs to eliminate manual vendor coordination, centralize submissions, improve real-time visibility, and scale multi-vendor hiring — while recruiters retain full control of every hiring decision."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num" style="background:var(--green)">1</div><p>Lead with the pain: 'How do you distribute jobs to vendors today?' — Email = immediate VMS opportunity</p></div>
+    <div class="step"><div class="step-num" style="background:var(--green)">2</div><p>Demo vendor portal + ATS sync — show what day 1 looks like vs their current email workflow</p></div>
+    <div class="step"><div class="step-num" style="background:var(--green)">3</div><p>Use Proxelera reference: 15 vendors, India RPO, immediate impact on coordination overhead</p></div>
+    <div class="step"><div class="step-num" style="background:var(--green)">4</div><p>Propose quick start: 3-month pilot, 5 vendors, full ATS integration</p></div>
+  </div>
+</div>
+
+<!-- ═══ PROCUREMENT ════════════════════════════════════════════════════════ -->
+<div class="panel" id="proc">
+  <div class="bc-header" style="background:linear-gradient(135deg,#1C0D00 0%,#3A1A00 100%)">
+    <div>
+      <div class="bc-tag" style="color:#FBB040">Sales Battlecard</div>
+      <div class="bc-title">Procurement & Operations</div>
+      <div class="bc-tagline">Three hard outcomes: AI supplier performance, automated SLA compliance, and 50% back-office savings.</div>
+      <div class="bc-stats">
+        <div class="stat-pill"><span class="stat-num" style="color:#FBB040">50%</span><span class="stat-lbl">Back-Office Savings</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#FBB040">AI</span><span class="stat-lbl">Supplier Scoring</span></div>
+        <div class="stat-pill"><span class="stat-num" style="color:#FBB040">100%</span><span class="stat-lbl">SLA Automated</span></div>
+      </div>
+    </div>
+    <div class="bc-ref" style="border-color:rgba(251,176,64,.3)"><strong style="color:#FBB040">Audience:</strong> Procurement Leaders, Ops Directors, COOs, CFOs<br>Corporate · MSP · RPO · Healthcare globally</div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-head" style="color:var(--damber)"><span class="dot" style="background:var(--damber)"></span>Three Outcomes to Lead With</div>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div style="border-left:3px solid var(--damber);padding:.7rem .9rem;background:rgba(180,83,9,.05);border-radius:0 10px 10px 0">
+          <div style="font-size:.72rem;font-weight:700;color:var(--damber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem">Outcome 01</div>
+          <div style="font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.3rem">High-Performing Supplier Network</div>
+          <div style="font-size:.82rem;color:var(--mid);line-height:1.5">AI-driven scorecards: submission→interview→hire conversion, time-to-fill, SLA adherence, responsiveness, dropout rates.</div>
+          <div style="font-size:.78rem;color:var(--green);font-weight:600;margin-top:.3rem">Better suppliers → better candidates → stronger client reputation</div>
+        </div>
+        <div style="border-left:3px solid var(--teal);padding:.7rem .9rem;background:rgba(2,128,144,.05);border-radius:0 10px 10px 0">
+          <div style="font-size:.72rem;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem">Outcome 02</div>
+          <div style="font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.3rem">SLA + Compliance, Automated</div>
+          <div style="font-size:.82rem;color:var(--mid);line-height:1.5">SLAs automated end-to-end with alerts and escalations. Complete audit trail reduces disputes and legal risk.</div>
+          <div style="font-size:.78rem;color:var(--teal);font-weight:600;margin-top:.3rem">Leadership focuses on growth — not daily firefighting</div>
+        </div>
+        <div style="border-left:3px solid var(--green);padding:.7rem .9rem;background:rgba(5,150,105,.05);border-radius:0 10px 10px 0">
+          <div style="font-size:.72rem;font-weight:700;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem">Outcome 03</div>
+          <div style="font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.3rem">50% Back-Office Cost Savings</div>
+          <div style="font-size:.82rem;color:var(--mid);line-height:1.5">Touchless Pay/Bill: automated timesheet validation, auto-invoicing, discount automation, AI Bot for routine cases.</div>
+          <div style="font-size:.78rem;color:var(--green);font-weight:600;margin-top:.3rem">Up to 50% savings in back-office effort — proven at scale</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--damber)"><span class="dot" style="background:var(--damber)"></span>The ATS Analogy — Use This</div>
+      <div style="background:var(--navy);border-radius:12px;padding:1.2rem;margin-bottom:1rem">
+        <div style="display:flex;gap:.8rem;margin-bottom:.6rem">
+          <div style="background:rgba(2,128,144,.3);border-radius:8px;padding:.5rem .8rem;font-size:.82rem;color:var(--teal);font-weight:600;flex:1">ATS → recruiter scorecards, time-to-fill, quality of hire</div>
+        </div>
+        <div style="display:flex;gap:.8rem">
+          <div style="background:rgba(245,166,35,.2);border-radius:8px;padding:.5rem .8rem;font-size:.82rem;color:var(--amber);font-weight:600;flex:1">VMS → vendor scorecards, fill rates, compliance, cost</div>
+        </div>
+        <div style="margin-top:.8rem;font-size:.84rem;color:rgba(255,255,255,.7);line-height:1.6;font-style:italic">"If performance matters inside your org, it matters outside it too. Don't manage vendors on gut feel when you have the tools to manage them on data."</div>
+      </div>
+      <div class="trigger-list">
+        <div class="trigger">"We track SLAs manually in Excel"</div>
+        <div class="trigger">"Finance spends days each month on billing corrections"</div>
+        <div class="trigger">"We manage vendors on gut feel"</div>
+        <div class="trigger">"We can't pull a vendor performance report right now"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-head" style="color:#C0392B"><span class="dot" style="background:#C0392B"></span>Objection Handlers</div>
+    <div class="obj-list">
+      <div class="obj-item"><div class="obj-q">"We already measure vendor performance — informally."</div><div class="obj-a">Informal measurement means your best vendors are invisible and your worst ones survive on relationships. AI-driven scorecards surface real data: submission-to-hire rates, time-to-fill, SLA behavior — objective and comparable.</div></div>
+      <div class="obj-item"><div class="obj-q">"50% back-office savings sounds unrealistic."</div><div class="obj-a">This comes from automating what's currently done manually: timesheet validation, invoice generation, discount calculations, due date reminders, and routine supplier queries handled by AI Bot. We can model your current back-office hours and show the math.</div></div>
+      <div class="obj-item"><div class="obj-q">"This is a nice-to-have, not a priority for procurement."</div><div class="obj-a">Back-office cost reduction and supplier performance directly impact margin and client satisfaction. If your cost per placement is rising or your best vendors are indistinguishable from average ones, this is a priority — it just hasn't been named yet.</div></div>
+    </div>
+  </div>
+
+  <div class="power-card" style="background:linear-gradient(135deg,#1C0D00 0%,#3A1A00 100%)">
+    <div class="power-label" style="color:#FBB040">Closing Power Statement</div>
+    <div class="power-text">"You track recruiter performance with ATS — metrics, accountability, results. ProcureWise gives you the same visibility and control for every vendor in your network. Stop managing suppliers on gut feel when you have the tools to manage them on data."</div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step"><div class="step-num" style="background:var(--damber)">1</div><p>Quantify: ask back-office hours spent on billing corrections per month — then model the 50% savings</p></div>
+    <div class="step"><div class="step-num" style="background:var(--damber)">2</div><p>Demo: show AI supplier scorecard and SLA escalation workflow — these resonate immediately with ops leaders</p></div>
+    <div class="step"><div class="step-num" style="background:var(--damber)">3</div><p>Build ROI: cost per placement today vs. with automated Pay/Bill — show the procurement math</p></div>
+    <div class="step"><div class="step-num" style="background:var(--damber)">4</div><p>Propose: benchmark current supplier performance, then run 90-day pilot with AI scoring enabled</p></div>
+  </div>
+</div>
+
+</main>
+
+<footer>ProcureWise VMS &nbsp;·&nbsp; Sales Battlecards &nbsp;·&nbsp; CEIPAL &nbsp;·&nbsp; Internal Use Only</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  // Scroll so tabs are at the top (intro stays visible on first load, scrolls past on tab click)
+  var tabs = document.querySelector('.tabs-wrap');
+  if (tabs) { tabs.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+</script>
+</body>
+</html>

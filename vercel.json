@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/blocked", "destination": "/public/blocked.html" },
+    { "source": "/", "destination": "/public/index.html" },
+    { "source": "/ProcureWise-Sales-Battlecards.html", "destination": "/public/ProcureWise-Sales-Battlecards.html" },
+    { "source": "/ProcureWise-Case-Studies.html", "destination": "/public/ProcureWise-Case-Studies.html" },
+    { "source": "/ProcureWise-Demo-Videos.html", "destination": "/public/ProcureWise-Demo-Videos.html" },
+    { "source": "/ProcureWise-vs-Beeline.html", "destination": "/public/ProcureWise-vs-Beeline.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}

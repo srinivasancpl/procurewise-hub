@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcureWise vs Beeline — Competitive Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1E2761;--teal:#028090;--amber:#F5A623;--white:#fff;
+  --pw:#028090;--bee:#FF6B35;
+  --off:#F2F5FA;--light:#E4EAF4;--mid:#7A8BA3;--dark:#0E1520;
+  --green:#16A34A;--red:#DC2626;--yellow:#CA8A04;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:#1A2233;min-height:100vh}
+
+header{background:var(--navy);padding:1.4rem 3rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo-mark{width:34px;height:34px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.85rem}
+.logo-text{font-weight:700;color:#fff;font-size:1rem}
+.logo-sub{color:rgba(255,255,255,.4);font-size:.72rem;display:block}
+.page-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;color:#fff}
+.conf-badge{background:rgba(220,38,38,.2);border:1px solid rgba(220,38,38,.4);color:#FCA5A5;padding:.3rem .8rem;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* HERO */
+.hero{background:var(--navy);padding:3.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(2,128,144,.15),transparent 50%),radial-gradient(circle at 70% 50%,rgba(255,107,53,.1),transparent 50%)}
+.hero-label{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.8rem;position:relative}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:2.6rem;color:#fff;line-height:1.1;margin-bottom:.8rem;position:relative}
+.hero h1 .pw{color:var(--teal)}
+.hero h1 .vs{color:rgba(255,255,255,.35);font-size:1.8rem;margin:0 .5rem}
+.hero h1 .bee{color:var(--bee)}
+.hero-sub{color:rgba(255,255,255,.55);max-width:560px;margin:0 auto 2rem;line-height:1.7;position:relative}
+.hero-tags{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;position:relative}
+.hero-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);padding:.35rem .9rem;border-radius:99px;font-size:.78rem;font-weight:500}
+
+/* SUMMARY CARDS */
+.summary{padding:2.5rem 3rem;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:start}
+.summary-card{border-radius:16px;padding:1.8rem;border:2px solid}
+.summary-pw{background:rgba(2,128,144,.05);border-color:rgba(2,128,144,.3)}
+.summary-bee{background:rgba(255,107,53,.05);border-color:rgba(255,107,53,.25)}
+.summary-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.summary-pw .summary-label{color:var(--pw)}
+.summary-bee .summary-label{color:var(--bee)}
+.summary-card h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:.6rem;color:#1A2233}
+.summary-card p{font-size:.88rem;color:#4A5568;line-height:1.7}
+.summary-divider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
+.vs-circle{width:52px;height:52px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;color:#fff}
+.tagline-box{text-align:center}
+.tagline-box p{font-size:.75rem;color:var(--mid);max-width:120px;text-align:center;line-height:1.5}
+
+/* WIN RATES */
+.win-section{padding:0 3rem 2rem;max-width:1300px;margin:0 auto}
+.win-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.win-card{background:#fff;border:1px solid var(--light);border-radius:14px;padding:1.2rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.win-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;line-height:1;display:block;margin-bottom:.3rem}
+.win-num.pw{color:var(--pw)}
+.win-num.bee{color:var(--bee)}
+.win-num.neutral{color:var(--yellow)}
+.win-lbl{font-size:.78rem;font-weight:600;color:#1A2233;margin-bottom:.25rem;display:block}
+.win-sub{font-size:.73rem;color:var(--mid);line-height:1.4}
+
+/* MAIN COMPARISON TABLE */
+.comp-section{padding:0 3rem 3rem;max-width:1300px;margin:0 auto}
+.comp-section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
+.comp-section-title::after{content:'';flex:1;height:1px;background:var(--light)}
+.comp-table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);margin-bottom:2rem}
+.comp-table thead tr{background:var(--navy)}
+.comp-table thead th{padding:1rem 1.2rem;text-align:left;font-size:.82rem;font-weight:700;color:#fff;letter-spacing:.04em}
+.comp-table thead th.pw-col{background:rgba(2,128,144,.8);color:#fff}
+.comp-table thead th.bee-col{background:rgba(255,107,53,.7);color:#fff}
+.comp-table tbody tr:nth-child(even){background:#FAFBFE}
+.comp-table tbody tr:nth-child(odd){background:#fff}
+.comp-table tbody tr:hover{background:#F0F4FF}
+.comp-table td{padding:.85rem 1.2rem;font-size:.85rem;vertical-align:middle;border-bottom:1px solid var(--light)}
+.comp-table td:first-child{font-weight:500;color:#2D3748;width:30%}
+.comp-table td.cat-header{background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1.2rem}
+.comp-table td.cat-header span{opacity:.7;font-weight:400;font-size:.7rem;margin-left:.5rem}
+
+/* Status icons */
+.s-yes{color:#16A34A;font-weight:700;font-size:.9rem}
+.s-no{color:#DC2626;font-weight:700;font-size:.9rem}
+.s-part{color:#CA8A04;font-weight:700;font-size:.9rem}
+.s-note{font-size:.78rem;color:var(--mid);margin-top:.2rem;display:block}
+
+/* PW advantage highlight */
+.pw-win{background:rgba(2,128,144,.06) !important}
+.pw-win td{border-bottom:1px solid rgba(2,128,144,.12)}
+
+/* POSITIONING SECTION */
+.pos-section{padding:0 3rem 3rem;max-width:1300pw;max-width:1300px;margin:0 auto}
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.pos-card{background:#fff;border:1px solid var(--light);border-radius:16px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.pos-card-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:2px solid}
+.pos-card.win .pos-card-label{color:var(--pw);border-color:var(--pw)}
+.pos-card.caution .pos-card-label{color:var(--bee);border-color:var(--bee)}
+.pos-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);margin-bottom:.6rem}
+.pos-card ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.pos-card li{font-size:.86rem;color:#4A5568;line-height:1.55;padding-left:1rem;position:relative}
+.pos-card.win li::before{content:'✓';position:absolute;left:0;color:var(--pw);font-weight:700;font-size:.8rem}
+.pos-card.caution li::before{content:'⚠';position:absolute;left:0;font-size:.75rem}
+
+/* OBJECTIONS */
+.obj-section{padding:0 3rem 3rem;max-width:1300px;margin:0 auto}
+.obj-list{display:flex;flex-direction:column;gap:.85rem}
+.obj-item{background:#fff;border:1px solid var(--light);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.obj-q{background:var(--navy);padding:.8rem 1.2rem;font-size:.88rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:.6rem}
+.obj-q::before{content:'Beeline prospect says:';font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap}
+.obj-body{padding:1rem 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.obj-col-label{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.4rem}
+.obj-col-label.bad{color:var(--bee)}
+.obj-col-label.good{color:var(--pw)}
+.obj-col p{font-size:.84rem;color:#4A5568;line-height:1.6}
+
+/* PRICE/MARKET SECTION */
+.market-section{padding:0 3rem 3rem;max-width:1300px;margin:0 auto}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.market-card{background:#fff;border:1px solid var(--light);border-radius:14px;padding:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.market-card h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.market-card p{font-size:.83rem;color:#4A5568;line-height:1.6}
+.pw-badge{background:rgba(2,128,144,.1);color:var(--pw);padding:.2rem .6rem;border-radius:6px;font-size:.72rem;font-weight:700}
+.bee-badge{background:rgba(255,107,53,.1);color:var(--bee);padding:.2rem .6rem;border-radius:6px;font-size:.72rem;font-weight:700}
+
+footer{text-align:center;padding:2rem;color:var(--mid);font-size:.78rem;border-top:1px solid var(--light);background:#fff}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Competitive Intelligence</div>
+  <h1>
+    <span class="pw">ProcureWise</span>
+    <span class="vs">vs</span>
+    <span class="bee">Beeline</span>
+  </h1>
+  <div class="hero-sub">A comprehensive feature-by-feature comparison to help sales teams position ProcureWise against Beeline VMS — particularly for MSP buyers, mid-market staffing firms, and enterprise IT.</div>
+  <div class="hero-tags">
+    <span class="hero-tag">55 Features Compared</span>
+    <span class="hero-tag">13 Categories</span>
+    <span class="hero-tag">MSP · Enterprise · Healthcare · RPO</span>
+    <span class="hero-tag">Mid-Market Pricing Advantage</span>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+  <div class="summary-card summary-pw">
+    <div class="summary-label">ProcureWise</div>
+    <h2>AI-Powered VMS Built for MSPs</h2>
+    <p>Mid-market pricing with enterprise-grade capabilities. Proven with 1000+ vendor deployments. Purpose-built for MSP, RPO, healthcare, and enterprise IT models with deep HRMS integration and AI supplier scoring.</p>
+  </div>
+  <div class="summary-divider">
+    <div class="vs-circle">VS</div>
+    <div class="tagline-box"><p>Vendor Management System Comparison</p></div>
+  </div>
+  <div class="summary-card summary-bee">
+    <div class="summary-label">Beeline</div>
+    <h2>Enterprise-Focused Legacy VMS</h2>
+    <p>Long-established enterprise VMS targeting Fortune 500 buyers. Known for extended implementation timelines, high total cost of ownership, and complex configurations that require dedicated admin resources.</p>
+  </div>
+</div>
+
+<!-- WIN RATES / KEY NUMBERS -->
+<div class="win-section">
+  <div class="win-grid">
+    <div class="win-card">
+      <span class="win-num pw">Mid-Market</span>
+      <span class="win-lbl">ProcureWise Sweet Spot</span>
+      <div class="win-sub">MSP, RPO, Healthcare, India Corp — segments where Beeline is over-engineered and overpriced</div>
+    </div>
+    <div class="win-card">
+      <span class="win-num pw">Faster</span>
+      <span class="win-lbl">Implementation Speed</span>
+      <div class="win-sub">ProcureWise typically deploys in weeks, not months. Beeline enterprise implementations often run 3–12 months</div>
+    </div>
+    <div class="win-card">
+      <span class="win-num pw">AI-Native</span>
+      <span class="win-lbl">Supplier Intelligence</span>
+      <div class="win-sub">AI-driven supplier scorecards, anomaly detection, and performance prediction — not available in Beeline</div>
+    </div>
+    <div class="win-card">
+      <span class="win-num bee">Enterprise</span>
+      <span class="win-lbl">Beeline's Strength</span>
+      <div class="win-sub">Beeline has deeper penetration in Fortune 500 enterprise buyers with complex multi-program contingent workforce programs</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE COMPARISON TABLE -->
+<div class="comp-section">
+  <div class="comp-section-title">Feature-by-Feature Comparison</div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Feature / Capability</th>
+        <th class="pw-col">ProcureWise</th>
+        <th class="bee-col">Beeline</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- CORE VMS -->
+      <tr><td class="cat-header" colspan="4">Core VMS Capabilities <span>foundation features both platforms cover</span></td></tr>
+      <tr><td>Vendor / Supplier Portal</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td>Both offer self-serve portals. ProcureWise portal is simpler to onboard at scale.</td></tr>
+      <tr><td>Job Publishing to Vendors</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td>ProcureWise adds AI-driven intelligent vendor distribution.</td></tr>
+      <tr><td>Candidate Submission Tracking</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td>Real-time tracking in both.</td></tr>
+      <tr><td>Work Order Management</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr><td>Timesheet Management</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr><td>Invoice Generation</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr><td>Vendor Performance Reporting</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr><td>SLA Management</td><td><span class="s-yes">✔ Yes — Automated</span></td><td><span class="s-yes">✔ Yes</span></td><td>ProcureWise automates SLA alerts + escalations end-to-end.</td></tr>
+      <tr><td>Compliance Audit Trail</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+
+      <!-- AI & INTELLIGENCE -->
+      <tr><td class="cat-header" colspan="4">AI & Intelligent Automation <span>ProcureWise significant advantage</span></td></tr>
+      <tr class="pw-win"><td>AI Supplier Scoring</td><td><span class="s-yes">✔ Yes — Native AI</span></td><td><span class="s-no">✗ No</span></td><td>Submission→interview→hire conversion, TAT, SLA behavior — objective scorecards.</td></tr>
+      <tr class="pw-win"><td>AI Job Publishing / Vendor Distribution</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-no">✗ No</span></td><td>Intelligent vendor matching and distribution not in Beeline.</td></tr>
+      <tr class="pw-win"><td>Timesheet Anomaly Detection</td><td><span class="s-yes">✔ Yes — AI-powered</span></td><td><span class="s-no">✗ No</span></td><td>AI-based anomaly detection flags irregular timesheet patterns.</td></tr>
+      <tr class="pw-win"><td>AI Bot for Supplier Support</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-no">✗ No</span></td><td>AI Bot handles routine supplier queries without human intervention.</td></tr>
+      <tr class="pw-win"><td>Predictive Vendor Performance</td><td><span class="s-yes">✔ In Roadmap</span></td><td><span class="s-no">✗ No</span></td><td>ProcureWise roadmap includes predictive fill rate and dropout forecasting.</td></tr>
+
+      <!-- MSP SPECIFIC -->
+      <tr><td class="cat-header" colspan="4">MSP Operating Model <span>key differentiator for buyer-side VMS</span></td></tr>
+      <tr class="pw-win"><td>Standalone MSP VMS (no ATS required)</td><td><span class="s-yes">✔ Yes — Core Use Case</span></td><td><span class="s-part">⚡ Partial</span></td><td>ProcureWise built from ground up for standalone MSP. Beeline typically requires integration context.</td></tr>
+      <tr class="pw-win"><td>Custom Billing Cycle per Client</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-part">⚡ Configurable</span></td><td>ProcureWise natively supports client-specific billing cycles (e.g. 28-day). Beeline requires custom config.</td></tr>
+      <tr class="pw-win"><td>E-Boarding + E-Signature (Built-in)</td><td><span class="s-yes">✔ Yes — Native</span></td><td><span class="s-part">⚡ Via 3rd Party</span></td><td>ProcureWise includes digital e-boarding natively. Beeline relies on external e-sign integrations.</td></tr>
+      <tr><td>Work Order to Placement Lifecycle</td><td><span class="s-yes">✔ Yes — Full</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr class="pw-win"><td>Proactive Compliance Alerts</td><td><span class="s-yes">✔ Yes — Automated</span></td><td><span class="s-part">⚡ Reactive only</span></td><td>ProcureWise sends proactive alerts before contract expiry / SLA breach.</td></tr>
+
+      <!-- FINANCIAL -->
+      <tr><td class="cat-header" colspan="4">Financial Automation <span>back-office efficiency</span></td></tr>
+      <tr class="pw-win"><td>Touchless Pay/Bill Automation</td><td><span class="s-yes">✔ Yes — Up to 50% savings</span></td><td><span class="s-part">⚡ Partial</span></td><td>Full touchless automation: timesheet validation → auto-invoicing → payment.</td></tr>
+      <tr class="pw-win"><td>Tenure & Volume Discount Automation</td><td><span class="s-yes">✔ Yes — Native</span></td><td><span class="s-no">✗ No</span></td><td>Automated tenure-based discount logic — critical for US RPO C2C models (Yochana).</td></tr>
+      <tr class="pw-win"><td>Multi-Country Tax Configuration (HST etc.)</td><td><span class="s-yes">✔ Yes — Live in Production</span></td><td><span class="s-part">⚡ Enterprise only</span></td><td>Canada HST and country-level tax config live for Yochana (700+ vendors, 3 countries).</td></tr>
+      <tr><td>AR/AP Invoice Generation</td><td><span class="s-yes">✔ Yes — Automated</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr class="pw-win"><td>QuickBooks / Finance System Integration</td><td><span class="s-yes">✔ Yes — Native</span></td><td><span class="s-part">⚡ Via API/Middleware</span></td><td>ProcureWise has direct QuickBooks integration. Beeline typically requires middleware.</td></tr>
+      <tr class="pw-win"><td>Invoice from Approved Timesheet Only</td><td><span class="s-yes">✔ Yes — Enforced</span></td><td><span class="s-part">⚡ Configurable</span></td><td>ProcureWise enforces invoice generation exclusively from approved timesheets — prevents bypass.</td></tr>
+
+      <!-- HEALTHCARE -->
+      <tr><td class="cat-header" colspan="4">Healthcare Staffing <span>specialized features for shift-based billing</span></td></tr>
+      <tr class="pw-win"><td>Placement-Based Rate Locking</td><td><span class="s-yes">✔ Yes — Auto-enforced</span></td><td><span class="s-no">✗ No</span></td><td>Rates locked at placement, auto-derived to timesheets — prevents overbilling before it happens.</td></tr>
+      <tr class="pw-win"><td>Time In / Time Out Shift Capture</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-part">⚡ Basic only</span></td><td>Configurable shift types: OT, on-call, callback, holiday — auto-applied to invoice calculations.</td></tr>
+      <tr class="pw-win"><td>Structured Cost Sheet Acceptance</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-no">✗ No</span></td><td>Vendors formally accept cost sheets before work begins — eliminates post-submission rate disputes.</td></tr>
+      <tr class="pw-win"><td>Branded Invoice Generation</td><td><span class="s-yes">✔ Yes — With logo/address</span></td><td><span class="s-part">⚡ Generic</span></td><td>Invoices include client branding, billing address, and clean audit trail — standard in healthcare.</td></tr>
+
+      <!-- INTEGRATION -->
+      <tr><td class="cat-header" colspan="4">Integrations & Ecosystem <span>connecting to existing systems</span></td></tr>
+      <tr class="pw-win"><td>CEIPAL ATS Native Integration</td><td><span class="s-yes">✔ Yes — Deep Integration</span></td><td><span class="s-no">✗ No</span></td><td>Real-time bidirectional sync. ATS upsell path to VMS — strong CSM expansion lever.</td></tr>
+      <tr><td>HRMS Integration (Pace HR, Workday, SAP)</td><td><span class="s-yes">✔ Yes — Live at TechM scale</span></td><td><span class="s-yes">✔ Yes</span></td><td>ProcureWise live with Pace HR at 1000+ vendor, 26-country scale.</td></tr>
+      <tr class="pw-win"><td>Tableau / BI Dashboard Integration</td><td><span class="s-yes">✔ Yes — Live</span></td><td><span class="s-part">⚡ Enterprise tier</span></td><td>Tableau integration live at TechM — vendor TAT, fill rates, submission-to-hire scorecards.</td></tr>
+      <tr><td>SSO / Enterprise Auth</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-yes">✔ Yes</span></td><td></td></tr>
+      <tr class="pw-win"><td>GDPR Consent Embedded in Workflow</td><td><span class="s-yes">✔ Yes — Native</span></td><td><span class="s-part">⚡ Add-on</span></td><td>GDPR consent captured at submission — audit-ready by default. Comviva (India + UK) live case study.</td></tr>
+
+      <!-- DEPLOYMENT -->
+      <tr><td class="cat-header" colspan="4">Deployment & Commercial <span>buyer experience and cost</span></td></tr>
+      <tr class="pw-win"><td>Implementation Timeline</td><td><span class="s-yes">✔ Weeks</span></td><td><span class="s-part">⚡ 3–12 months</span></td><td>ProcureWise deploys significantly faster for mid-market. Beeline enterprise impl. takes months.</td></tr>
+      <tr class="pw-win"><td>Mid-Market Pricing</td><td><span class="s-yes">✔ Yes — Core Positioning</span></td><td><span class="s-no">✗ Enterprise Pricing</span></td><td>"Enterprise-Grade VMS. Without the Enterprise Price Tag." Beeline priced for Fortune 500 buyers.</td></tr>
+      <tr class="pw-win"><td>Self-Serve Vendor Onboarding</td><td><span class="s-yes">✔ Yes</span></td><td><span class="s-part">⚡ Admin-managed</span></td><td>Vendors onboard themselves via portal. TechM's 1000+ vendor network adopted without mass migration.</td></tr>
+      <tr class="pw-win"><td>Dedicated MSP / RPO Configuration</td><td><span class="s-yes">✔ Yes — Out of Box</span></td><td><span class="s-part">⚡ Custom engagement</span></td><td>ProcureWise has pre-built MSP and RPO operating models. Beeline requires professional services configuration.</td></tr>
+      <tr><td>Enterprise Scalability (&gt;500 vendors)</td><td><span class="s-yes">✔ Yes — TechM proof</span></td><td><span class="s-yes">✔ Yes</span></td><td>Both proven at large scale. TechM = 1000+ vendors, 26 countries for ProcureWise.</td></tr>
+      <tr class="pw-win"><td>Vendor Duplicate Detection</td><td><span class="s-yes">✔ Yes — Automated</span></td><td><span class="s-no">✗ No native</span></td><td>Portal-based submissions with automated duplicate candidate detection — eliminated 100% of disputes at TechM.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- POSITIONING -->
+<div class="pos-section">
+  <div class="comp-section-title">When You Win vs When to Watch Out</div>
+  <div class="pos-grid">
+    <div class="pos-card win">
+      <div class="pos-card-label">ProcureWise Wins — Position Here</div>
+      <h3>Strong ProcureWise territory</h3>
+      <ul>
+        <li>MSP / buyer-side operating model — standalone VMS without ATS dependency</li>
+        <li>Mid-market staffing firms (100–500 vendors) where Beeline is over-engineered and overpriced</li>
+        <li>Healthcare staffing — rate locking, shift-based billing not in Beeline</li>
+        <li>India corporate and RPO — GDPR compliance, vendor cap enforcement, ATS upsell path</li>
+        <li>US RPO C2C — tenure discount automation and multi-country tax config</li>
+        <li>Procurement-led buyers who need AI supplier scorecards — Beeline has no equivalent</li>
+        <li>Speed-sensitive deals — ProcureWise deploys in weeks, Beeline in months</li>
+        <li>AI-first buyers — Beeline has no native AI scoring or anomaly detection</li>
+      </ul>
+    </div>
+    <div class="pos-card caution">
+      <div class="pos-card-label">Beeline's Turf — Approach with Care</div>
+      <h3>Where Beeline has an edge</h3>
+      <ul>
+        <li>Fortune 500 enterprises with complex multi-program contingent workforce (Beeline's legacy base)</li>
+        <li>Prospects already deep in the Beeline ecosystem with long contracts</li>
+        <li>Very large procurement organizations (10,000+ workers) with advanced Statement of Work management</li>
+        <li>Prospects who have already built internal Beeline admin expertise and don't want to retrain</li>
+      </ul>
+      <div style="margin-top:1rem;padding:.8rem;background:rgba(245,166,35,.08);border-radius:10px;border:1px solid rgba(245,166,35,.2)">
+        <div style="font-size:.75rem;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem">When competing against Beeline</div>
+        <div style="font-size:.82rem;color:#5C4600;line-height:1.6">Lead with AI capabilities, implementation speed, mid-market pricing, and the fact that ProcureWise is purpose-built for MSP/RPO/Healthcare — not retrofitted from an enterprise legacy system.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPETITIVE OBJECTIONS -->
+<div class="obj-section">
+  <div class="comp-section-title">Handling Beeline Comparisons in the Field</div>
+  <div class="obj-list">
+
+    <div class="obj-item">
+      <div class="obj-q">"We're already evaluating Beeline — why should we look at ProcureWise?"</div>
+      <div class="obj-body">
+        <div class="obj-col">
+          <div class="obj-col-label bad">Weak response to avoid</div>
+          <p>"ProcureWise is also a great VMS and has all the features." Generic and forgettable — doesn't differentiate.</p>
+        </div>
+        <div class="obj-col">
+          <div class="obj-col-label good">Strong ProcureWise response</div>
+          <p>Beeline is built for Fortune 500 enterprise buyers. If you're an MSP, RPO, or mid-market staffing firm, Beeline is over-engineered and overpriced for your use case. ProcureWise delivers enterprise-grade VMS without the enterprise price tag — and deploys in weeks, not months.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q">"Beeline is more established — what's the risk with ProcureWise?"</div>
+      <div class="obj-body">
+        <div class="obj-col">
+          <div class="obj-col-label bad">Weak response to avoid</div>
+          <p>"We're a newer platform but we're growing fast." Sounds uncertain and defensive.</p>
+        </div>
+        <div class="obj-col">
+          <div class="obj-col-label good">Strong ProcureWise response</div>
+          <p>ProcureWise is live with Tech Mahindra managing 1000+ vendors across 26 countries — that's enterprise-scale production proof. Being newer means AI-native by design, not retrofitted. Beeline's roadmap is catching up to where ProcureWise starts.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q">"Beeline told us they have AI features too."</div>
+      <div class="obj-body">
+        <div class="obj-col">
+          <div class="obj-col-label bad">Weak response to avoid</div>
+          <p>"We have AI too." Doesn't create differentiation or make the claim memorable.</p>
+        </div>
+        <div class="obj-col">
+          <div class="obj-col-label good">Strong ProcureWise response</div>
+          <p>Ask them to demo it specifically: AI supplier scorecards based on submission-to-hire conversion, timesheet anomaly detection, AI Bot for routine supplier queries. ProcureWise has these in production. Beeline's AI announcements are largely roadmap or limited feature sets — verify specifics before accepting the claim.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q">"Beeline has deeper integrations with our existing enterprise stack."</div>
+      <div class="obj-body">
+        <div class="obj-col">
+          <div class="obj-col-label bad">Weak response to avoid</div>
+          <p>"We have integrations too." Doesn't address the specific concern.</p>
+        </div>
+        <div class="obj-col">
+          <div class="obj-col-label good">Strong ProcureWise response</div>
+          <p>What specific integrations matter most? ProcureWise has live HRMS integration (Pace HR/WorkForce), QuickBooks, Tableau, and native CEIPAL ATS sync. If it's SAP or Workday — ask Beeline the same integration question and compare implementation timelines and costs. Our team can scope any integration in the evaluation.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MARKET POSITIONING -->
+<div class="market-section">
+  <div class="comp-section-title">Market Positioning Summary</div>
+  <div class="market-grid">
+    <div class="market-card">
+      <h4>💰 Pricing Positioning <span class="pw-badge">ProcureWise Advantage</span></h4>
+      <p>Lead with: <strong>"Enterprise-Grade VMS. Without the Enterprise Price Tag."</strong> Beeline is priced for Fortune 500 procurement teams. ProcureWise delivers equivalent or superior functionality for mid-market and specialist staffing firms at a fraction of the TCO.</p>
+    </div>
+    <div class="market-card">
+      <h4>🤖 AI Positioning <span class="pw-badge">ProcureWise Advantage</span></h4>
+      <p>Lead with: <strong>"AI-Powered Vendor Management — Built for MSPs."</strong> Beeline has no native AI supplier scoring, no timesheet anomaly detection, no AI bot. ProcureWise is AI-native — these features are in production today, not on a roadmap.</p>
+    </div>
+    <div class="market-card">
+      <h4>🚀 Speed to Value <span class="pw-badge">ProcureWise Advantage</span></h4>
+      <p>Beeline enterprise implementations run 3–12 months. ProcureWise deploys in weeks. For mid-market buyers, the cost of a 6-month Beeline implementation (internal time, consultant fees, change management) often exceeds a full year of ProcureWise licensing.</p>
+    </div>
+    <div class="market-card">
+      <h4>🏗️ MSP Architecture <span class="pw-badge">ProcureWise Advantage</span></h4>
+      <p>Beeline is built for buyer-side enterprise procurement. ProcureWise is built equally for MSP operators (Indotronix model), RPO buyers (DiviHN/Yochana), and enterprise IT (TechM). This architectural versatility is a genuine differentiator.</p>
+    </div>
+    <div class="market-card">
+      <h4>🏢 Enterprise Scale <span class="bee-badge">Beeline Legacy Strength</span></h4>
+      <p>Beeline has 20+ years of enterprise penetration and Fortune 500 relationships. In complex multi-program CW programs at scale (10,000+ workers, global MSP governance), Beeline's depth can be harder to displace. Win rate improves when prospect is evaluating fresh, not displacing.</p>
+    </div>
+    <div class="market-card">
+      <h4>🔑 Key Deal Intel</h4>
+      <p>Always ask: <strong>"Is this a displacement or a new program?"</strong> Displacement = harder. New program = ProcureWise strong. Ask about budget holder — procurement leaders respond to AI + cost savings; ops leaders respond to SLA automation and back-office savings.</p>
+    </div>
+  </div>
+</div>
+
+<footer>ProcureWise VMS &nbsp;·&nbsp; Competitive Analysis vs Beeline &nbsp;·&nbsp; CEIPAL &nbsp;·&nbsp; Confidential — Internal Use Only &nbsp;·&nbsp; June 2026</footer>
+
+</body>
+</html>
